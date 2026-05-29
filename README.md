@@ -1,4 +1,4 @@
-In this project, let's fix the **Counter** by applying the concepts we have learned till now.
+In this project, let's fix the **Counter**
 
 ### Refer to the image below:
 
@@ -8,41 +8,46 @@ In this project, let's fix the **Counter** by applying the concepts we have lear
 </div>
 <br/>
 
-### Set Up Instructions
+# React Counter Application (Debugged)
 
-<details>
-<summary>Click to view</summary>
+A simple, test-driven React counter application focused on resolving core bugs, including proper class component structure, avoiding direct state mutations, handling proper event listener references, and ensuring precise UI text formatting.
 
-- Download dependencies by running `npm install`
-- Start up the app using `npm start`
-</details>
+## 🛠️ Tech Stack
 
-### Completion Instructions
+* **Frontend Library:** React.js (Class Components)
+* **Styling:** CSS3
+* **Testing Suite:** Jest & React Testing Library (via NxtWave CCBP IDE)
+* **Version Control:** Git & GitHub
 
-<details>
-<summary>Functionality to be fixed</summary>
-<br/>
+---
 
-Fix the given code to have the following functionality
+## 🔧 Fixes Implemented
 
-- Initially, the count should be `0`
-- When the **Increase** button is clicked, then the count should be incremented by one
-- When the **Decrease** button is clicked, then the count should be decremented by one
-</details>
+The following critical bugs were identified and successfully resolved to meet all test case specifications:
 
-### Quick Tips
+### 1. Component Export and Named Imports
+* **Issue:** The `Component` class was imported as a default export instead of a named export, leading to breaking errors.
+* **Fix:** Wrapped `Component` in curly braces: `import { Component } from 'react'`.
 
-<details>
-<summary>Click to view</summary>
-<br>
+### 2. Class Extension
+* **Issue:** The `Counter` component was declared as a plain JavaScript class (`class Counter {`), preventing it from accessing React's component lifecycle and state methods.
+* **Fix:** Extended the React base class: `class Counter extends Component {`.
 
-- There are `7` bugs to be fixed to achieve the functionality and the UI that is expected
+### 3. State Mutation Restrictions
+* **Issue:** State was being modified directly using `this.state.count = ...`, which prevents React from tracking changes and triggers no UI re-renders.
+* **Fix:** Updated both event handlers to use the proper updater function form of `this.setState()`:
+    ```javascript
+    this.setState(prevState => ({ count: prevState.count + 1 }))
+    ```
 
-</details>
+### 4. Direct Invocation in Event Handlers
+* **Issue:** The `onClick` attributes were invoking the handler functions immediately on render (e.g., `onClick={this.onDecrement()}`), causing an infinite render loop.
+* **Fix:** Passed the function references without parentheses: `onClick={this.onIncrement}` and `onClick={this.onDecrement}`.
 
-> ### _Things to Keep in Mind_
->
-> - All components you implement should go in the `src/components` directory.
-> - Don't change the component folder names as those are the files being imported into the tests.
-> - **Do not remove the pre-filled code**
-> - Want to quickly review some of the concepts you’ve been learning? Take a look at the Cheat Sheets.
+### 5. Swapped Button Functionality
+* **Issue:** The "Increase" button text was mapped to the decrement function, and vice versa.
+* **Fix:** Correctly mapped the `onIncrement` handler to the Increase button and `onDecrement` to the Decrease button.
+
+### 6. Strict Text Matching
+* **Issue:** Test cases failed due to minor string discrepancies (e.g., adding an unintended colon like `Count: 0`).
+* **Fix:** Formatted the header string to exactly match the test expectations: `<h1 className="count">Count {count}</h1>`.
